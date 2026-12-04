@@ -1,5 +1,5 @@
 #!/bin/bash
-VER=1.02
+VER=1.03
 #--[ Info ]-----------------------------------------------------
 #
 # TMDB by Teqno
@@ -101,7 +101,12 @@ else
     echo "$TMD_INFO" > "$output_file"
 
     # Format genres for filename (replace spaces with underscores and slashes with hyphens)
-    FILENAME_GENRES=$(echo "$MOVIE_GENRES" | sed -e 's/ /_/g' -e 's|/|-|g')
+    # When genre is missing the default is "N/A" -> we want "NA" in the tag (not "N-A")
+    if [[ "$MOVIE_GENRES" == "N/A" || -z "$MOVIE_GENRES" || "$MOVIE_GENRES" == "null" ]]; then
+        FILENAME_GENRES="NA"
+    else
+        FILENAME_GENRES=$(echo "$MOVIE_GENRES" | sed -e 's/ /_/g' -e 's|/|-|g')
+    fi
     
     # Create tag file with movie info
     tmdbmarker_file="$GLROOT$RLS_NAME/[TMDB]=-_Score_${MOVIE_RATING}_-_${FILENAME_GENRES}_-_(${MOVIE_YEAR})_-=[TMDB]"

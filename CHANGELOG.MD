@@ -1,3 +1,13 @@
+## 12.x - 
+
+### Added
+
+### Updated
+
+### Fixes
+
+- tmdb.sh and tmdb-symlink-maker.sh have been fixed in regards to handling of non-existing genre, created N-A tags and N & A genre folders before instead of NA
+
 ## 12.2 - 2026-11-21
 
 ### Updated
